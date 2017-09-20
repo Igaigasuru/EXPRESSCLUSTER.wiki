@@ -6,10 +6,10 @@
 * MSSQL Server 2016 Standard  
 
 ## System setup
-### 1. Basic cluster setup
+1. Basic cluster setup
 <On Primary and Secondary servers>  
-1. 1. Install ECX  
-1. 2. Register licenses  
+    1. 1. Install ECX  
+    1. 2. Register licenses  
 <On Primary server>  
 1. 3. Create a cluster and a failover group  
        - Group: group  
