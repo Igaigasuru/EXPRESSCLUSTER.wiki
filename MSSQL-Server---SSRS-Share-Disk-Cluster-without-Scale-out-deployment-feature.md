@@ -8,7 +8,7 @@
 ## System setup
 ### Basic cluster setup
 1. Basic cluster setup
-	<On Primary and Secondary servers>  
+	On Primary and Secondary servers  
 	1. 1. Install ECX  
 	1. 2. Register licenses  
 
