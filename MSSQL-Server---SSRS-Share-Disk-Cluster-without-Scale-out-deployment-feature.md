@@ -91,7 +91,7 @@
 
 ## Appendix
 Sample script for start.bat:  
-  
+---
 rem ***************************************  
 rem *              start.bat              *  
 rem *                                     *  
@@ -105,5 +105,4 @@ if %ERRORLEVEL%=0 (
 ) else (  
  exit 1  
 )  
-
-EOP
+---
