@@ -8,8 +8,8 @@
 ## System setup
 ### Basic cluster setup
 <On Primary and Secondary servers>  
-1. Install ECX  
-1. Register licenses  
+1. Install ECX
+1. Register licenses
 <On Primary server>  
 1. Create a cluster and a failover group  
 	- Group: group  
