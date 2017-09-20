@@ -1,20 +1,21 @@
-## How to setup MSSQL Server + SSRS Share Disk Cluster without Scale out deployment feature
+# How to setup MSSQL Server + SSRS Share Disk Cluster without Scale out deployment feature
 
-System environment
-Windows Server 2016 Standard
-EXPRESSCLUSTER X 3.3.4 fron Windows
-MSSQL Server 2016 Standard
+## System environment
+Windows Server 2016 Standard  
+EXPRESSCLUSTER X 3.3.4 fron Windows  
+MSSQL Server 2016 Standard  
 
-# 1. Basic cluster setup
-<On Primary and Secondary servers>
-1. 1. Install ECX
-1. 2. Register licenses
+## System setup
+### 1. Basic cluster setup
+<On Primary and Secondary servers>  
+1. 1. Install ECX  
+1. 2. Register licenses  
 
 <On Primary server>
-1. 3. Create a cluster and a failover group
-       - Group: group
-       - Resource: fip, sd
-1. 4. Start group on Primary server
+1. 3. Create a cluster and a failover group  
+       - Group: group  
+       - Resource: fip, sd  
+1. 4. Start group on Primary server  
 
 # 2. MSSQL Server and SSRS installation
 <On Primary server>
