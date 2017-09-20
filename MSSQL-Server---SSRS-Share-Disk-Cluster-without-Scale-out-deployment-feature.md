@@ -91,13 +91,7 @@
 
 ## Appendix
 Sample script for start.bat:  
----
-rem ***************************************  
-rem *              start.bat              *  
-rem *                                     *  
-rem * title   : start script for SSRS     *  
-rem ***************************************  
-  
+***
 rskeymgmt -a -f <backup key file path> -p <password>  
   
 if %ERRORLEVEL%=0 (  
@@ -105,4 +99,4 @@ if %ERRORLEVEL%=0 (
 ) else (  
  exit 1  
 )  
----
+***
