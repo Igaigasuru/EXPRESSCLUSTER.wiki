@@ -13,30 +13,30 @@
 	1. On Primary server  
 		1. Create a cluster and a failover group  
 			- Group:
-				- group  
+				group  
 			- Resource:
-				- fip
-				- sd  
+				fip
+				sd  
 		1. Start group on Primary server  
 1. MSSQL Server and SSRS installation
-	1. On Primary server  
-		1. Install MSSQL Server  
+	1. On Primary server
+		1. Install MSSQL Server
 			- Feature Rules:
-				- Select "Database Engine Services" and "Reporting service-Native "  
+				- Select "Database Engine Services" and "Reporting service-Native "
 			- Server Configuraiton:
-				- Set "Manual" for service startup tyeps which will be clustered.  (e.g. SQL Server Database Engine and SQL Server Agent)  
+				- Set "Manual" for service startup tyeps which will be clustered.  
+					(e.g. SQL Server Database Engine and SQL Server Agent)  
 			- Database Engine Configuration:
 				- Add accounts which will be used from both Primary and Secondary server  
-					(e.g. domain user for Windows authentication or sa account for SQL authentication)  
-				- Set [folder path which is on sd resource Data Partition] for Data Root Directory  
-  
-		1. Move group to Secondary server  
-	1. On Secondary server  
-		1. Install MSSQL Server  
+					(e.g. domain user for Windows authentication or sa account for SQL authentication)
+				- Set \<folder path which is on sd resource Data Partition\> for Data Root Directory
+		1. Move group to Secondary server
+	1. On Secondary server
+		1. Install MSSQL Server
 			- Feature Rules:
-				- Select "Database Engine Services" and "Reporting service-Native "  
+				- Select "Database Engine Services" and "Reporting service-Native "
 			- Instance Configuration:
-				- Set the same name and instance ID for the instance as Primary server  
+				- Set the same name and instance ID for the instance as Primary server
 			- Server Configuraiton:
 				- Set Manual startup for services which will be clustered.  
 					(e.g. SQL Server Database Engine and SQL Server Agent)
@@ -83,11 +83,11 @@
 			- Database:
 				- Select "Choose an existing report server database"
 				- Select local server as a Database Server  
-				- Select Report Server Database which was created in step ★
+				- Select Report Server Database which was created in step 3.i.b.
 			- Web Portal URL:
 				- Apply the default settings
 			- Encryption Key:
-				- Restore backup key file which was created in step ★
+				- Restore backup key file which was created in step 3.i.b.
 		1. Comfirm that you can connect to Report Server from a client
 			- http://\<fip\>/Reports
 			- http://10.4.3.160/ReportServer
@@ -110,12 +110,12 @@
 				- stop.bat:  No need to set.  
 				- Start/Stop:  synchronous
 		1. Change resource dependency as the below:  
-				0  fip
-				1  sd
-				2  service_sql
-				3  service_agent
-				4  service_report
-				5  script
+				0  fip  
+				1  sd  
+				2  service_sql  
+				3  service_agent  
+				4  service_report  
+				5  script  
 		1. Apply the configuration and confirm cluster behaviour.
 ## Appendix
 Sample script for start.bat:  
