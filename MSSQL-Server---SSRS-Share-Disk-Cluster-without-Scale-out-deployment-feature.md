@@ -1,10 +1,11 @@
 # How to setup MSSQL Server + SSRS Share Disk Cluster without Scale out deployment feature
 
 ## System environment
-* Windows Server 2016 Standard  
-* EXPRESSCLUSTER X 3.3.4 fron Windows  
-* MSSQL Server 2016 Standard  
-
+```bat
+Windows Server 2016 Standard Edition
+Microsoft SQL Server 2016 Standard Edition
+EXPRESSCLUSTER X 3.3 for Windows (internal version: 11.34)
+```
 ## System setup
 1. Basic cluster setup
 	1. On Primary and Secondary servers  
