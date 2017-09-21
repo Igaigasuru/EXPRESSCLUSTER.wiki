@@ -13,9 +13,9 @@
 	1. On Primary server  
 		1. Create a cluster and a failover group  
 			- Group:
-				group  
+				- group  
 			- Resource:  
-				fip  
+				- fip  
 				sd  
 		1. Start group on Primary server  
 1. MSSQL Server and SSRS installation
@@ -62,8 +62,8 @@
 			- Encryption Key:  
 				Backup key file and store it under \<folder path which is on sd resource Data Partition\>
 		1. Comfirm that you can connect to Report Server from a client
-			- http://\<fip\>/Reports
-			- http://10.4.3.160/ReportServer
+			- http://\<fip\>/Reports  
+			http://10.4.3.160/ReportServer
 		1. Stop SQL Server service and Reporting Services service  
 		1. Move group to Secondary server  
 	1. On Secondary server
@@ -89,37 +89,37 @@
 			- Encryption Key:  
 				Restore backup key file which was created in step 3.i.b.
 		1. Comfirm that you can connect to Report Server from a client
-			- http://\<fip\>/Reports
-			- http://10.4.3.160/ReportServer
+			- http://\<fip\>/Reports  
+			http://10.4.3.160/ReportServer
 		1. Stop SQL Server service and Reporting Services service  
 		1. Move group back to Primary server  
 1. MSSQL cluster setup
 	1. On Primary server
 		1. Add resources to group
-			- service_sql:  
-				Target service:  SQL Server  
+			- service_sql
+				- Target service:  SQL Server  
 				Start/Stop:  synchronous
-			- service_agent: MSSQL Server  
-				Target service:  SQL Server Agent  
+			- service_agent: MSSQL Server
+				- Target service:  SQL Server Agent  
 				Start/Stop:  synchronous
-			- service_report:  
-				Target service: SQL Server Reporting Services  
+			- service_report:
+				- Target service: SQL Server Reporting Services  
 				Start/Stop:  synchronous
-			- script:  
-				start.bat:  Execute "rskermgmt -a" command to restore key. Refer the appendix ample script.  
-				stop.bat:  No need to set.    
+			- script:
+				- start.bat:  Execute "rskermgmt -a" command to restore key. Refer the appendix ample script.  
+				stop.bat:  No need to set.  
 				Start/Stop:  synchronous
 		1. Change resource dependency as the below:  
-				0  fip  
-				1  sd  
-				2  service_sql  
-				3  service_agent  
-				4  service_report  
-				5  script  
+			- 0  fip  
+			1  sd  
+			2  service_sql  
+			3  service_agent  
+			4  service_report  
+			5  script  
 		1. Apply the configuration and confirm cluster behaviour.
 ## Appendix
 Sample script for start.bat:  
-***
+```bat
 rskeymgmt -a -f <backup key file path> -p <password>  
   
 if %ERRORLEVEL%=0 (  
@@ -127,4 +127,4 @@ if %ERRORLEVEL%=0 (
 ) else (  
  exit 1  
 )  
-***
+```
