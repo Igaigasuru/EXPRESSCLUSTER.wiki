@@ -70,24 +70,24 @@
 		1. Start SQL Server service and Reporting Services service  
 		1. Copy Reporting Service parameter in config file from Primary Server to Secondary server.  
 			- Config file path:  
-				\<MSSQL Server installation path\>\MSRS13.MSSQLSERVER\Reporting Services\ReportServer
+				- \<MSSQL Server installation path\>\MSRS13.MSSQLSERVER\Reporting Services\ReportServer
 			- Config file name:  
-				rsreportserver.config  
+				- rsreportserver.config  
 			- Target parameter:  
-				Installation ID
+				- Installation ID
 		1. Start Reporting Service Configuration Manager and connect to the MSSQL Server instance  
 			- Service Account:  
-				Apply the default settings  
+				- Apply the default settings  
 			- Web Service URL:  
-				Apply the default settings
+				- Apply the default settings
 			- Database:  
-				Select "Choose an existing report server database"  
+				- Select "Choose an existing report server database"  
 				Select local server as a Database Server  
 				Select Report Server Database which was created in step 3.i.b.  
 			- Web Portal URL:  
-				Apply the default settings
+				- Apply the default settings
 			- Encryption Key:  
-				Restore backup key file which was created in step 3.i.b.
+				- Restore backup key file which was created in step 3.i.b.
 		1. Comfirm that you can connect to Report Server from a client
 			- http://\<fip\>/Reports  
 			http://10.4.3.160/ReportServer
@@ -106,9 +106,11 @@
 				- Target service: SQL Server Reporting Services  
 				Start/Stop:  synchronous
 			- script:
-				- start.bat:  Execute "rskermgmt -a" command to restore key. Refer the appendix ample script.  
-				stop.bat:  No need to set.  
-				Start/Stop:  synchronous
+				- start.bat:  
+				Execute "rskermgmt -a" command to restore key.  
+				Refer the appendix ample script.  
+				- stop.bat:  No need to set.
+				- Start/Stop:  synchronous
 		1. Change resource dependency as the below:  
 			- 0  fip  
 			1  sd  
